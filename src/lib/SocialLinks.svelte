@@ -1,28 +1,36 @@
 <script lang="ts">
 	import Icon from 'svelte-awesome';
-	import { faGithub, faStackOverflow, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
+	import { faGithub, faLinkedin, faStackOverflow } from '@fortawesome/free-brands-svg-icons';
 	import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
-	import type { SocialLink } from 'src/types/SocialLinks.type';
-
-	const socialLinks: SocialLink[] = [
-		{ link: 'https://linkedin.com/in/jahir-ewubd', icon: faLinkedinIn, iconAlt: "LinkedIn logo" },
-		{ link: 'https://github.com/j-a-h-i-r', icon: faGithub, iconAlt: "GitHub logo" },
-		{ link: 'https://stackoverflow.com/users/4546980/jahir', icon: faStackOverflow, iconAlt: "StackOverflow logo" },
-		{ link: 'mailto:jahir.ewubd@gmail.com', icon: faEnvelope, iconAlt: "Mail icon" }
-	];
 </script>
 
-<ul class="flex gap-6 items-center">
-	{#each socialLinks as socialLink}
-		<li class="px-2 border-b-4 border-transparent hover:border-pink-600 dark:hover:border-pink-800">
-			<a
-				href={socialLink.link}
-				target="_blank"
-				class=""
-				rel="noopener"
-			>
-				<Icon data={socialLink.icon} class="hover:animate-bounce" label={socialLink.iconAlt} />
-			</a>
-		</li>
-	{/each}
-</ul>
+<nav aria-label="Contact and profiles">
+	<a href="https://github.com/j-a-h-i-r"><Icon data={faGithub} />GitHub</a>
+	<a href="https://linkedin.com/in/jahir-ewubd"><Icon data={faLinkedin} />LinkedIn</a>
+	<a href="mailto:jahir.ewubd@gmail.com"><Icon data={faEnvelope} />Email</a>
+	<a href="https://stackoverflow.com/users/4546980/jahir">
+		<Icon data={faStackOverflow} />Stack Overflow
+	</a>
+</nav>
+
+<style>
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		margin-top: 1rem;
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+	}
+	@media (max-width: 480px) {
+		nav {
+			display: grid;
+			grid-template-columns: repeat(2, max-content);
+		}
+	}
+</style>

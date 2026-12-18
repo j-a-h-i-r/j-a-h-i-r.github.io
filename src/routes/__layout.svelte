@@ -5,5 +5,3 @@
 <main>
 	<slot />
 </main>
-
-<footer />

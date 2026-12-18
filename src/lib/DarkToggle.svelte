@@ -6,12 +6,7 @@
 	let theme = 'light';
 
 	function onClickToggle() {
-		let newTheme;
-		if (document.documentElement.classList.contains('dark')) {
-			newTheme = 'light';
-		} else {
-			newTheme = 'dark';
-		}
+		const newTheme = theme === 'dark' ? 'light' : 'dark';
 		localStorage.setItem('theme', newTheme);
 		setTheme(newTheme);
 		theme = newTheme;
@@ -28,10 +23,26 @@
 	}
 </script>
 
-<button type="button" on:click={onClickToggle} name="Toggle color theme" aria-label="Toggle color theme">
+<button
+	type="button"
+	on:click={onClickToggle}
+	aria-pressed={theme === 'dark'}
+	aria-label="Toggle color theme"
+>
 	{#if theme === 'light'}
-		<Icon data={faMoon} class="text-gray-700" />
+		<Icon data={faMoon} />
 	{:else}
-		<Icon data={faSun} class="text-yellow-300" />
+		<Icon data={faSun} />
 	{/if}
 </button>
+
+<style>
+	button {
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		border: 1px solid var(--rule);
+		border-radius: 50%;
+	}
+</style>
